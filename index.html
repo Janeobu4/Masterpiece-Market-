@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masterpiece Market</title>
+    <script>
+        // JS code for tracking views
+        let views = 0;
+        function trackView() {
+            views++;
+            document.getElementById('viewCount').innerText = views;
+        }
+
+        // JS code for likes
+        let likes = 0;
+        function likePost() {
+            likes++;
+            document.getElementById('likeCount').innerText = likes;
+        }
+
+        // JS code for reshares
+        let reshares = 0;
+        function resharePost() {
+            reshares++;
+            document.getElementById('reshareCount').innerText = reshares;
+        }
+
+        // JS code for comments
+        function addComment() {
+            const commentInput = document.getElementById('commentInput');
+            const commentsList = document.getElementById('commentsList');
+            const newComment = document.createElement('li');
+            newComment.innerText = commentInput.value;
+            commentsList.appendChild(newComment);
+            commentInput.value = '';
+        }
+    </script>
+</head>
+<body onload="trackView()">
+    <h1>Welcome to Masterpiece Market</h1>
+    <div>
+        <button onclick="likePost()">Like</button> <span id="likeCount">0</span> Likes<br>
+        <button onclick="resharePost()">Reshare</button> <span id="reshareCount">0</span> Reshares<br>
+    </div>
+    <h2>Comments</h2>
+    <input type="text" id="commentInput" placeholder="Add a comment..."><br>
+    <button onclick="addComment()">Submit</button>
+    <ul id="commentsList"></ul>
+    <h3>View Count: <span id="viewCount">0</span></h3>
+</body>
+</html>
